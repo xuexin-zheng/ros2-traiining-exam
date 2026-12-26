@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.16)
+project(training_sim)
+
+find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
+find_package(gz_plugin_vendor REQUIRED)
+find_package(gz-plugin REQUIRED COMPONENTS register)
+find_package(gz_sim_vendor REQUIRED)
+find_package(gz-sim REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(std_srvs REQUIRED)
+
+add_library(training_suction_system SHARED src/suction_system.cpp)
+target_compile_features(training_suction_system PRIVATE cxx_std_17)
+target_link_libraries(training_suction_system gz-sim::gz-sim gz-plugin::register)
+ament_target_dependencies(training_suction_system rclcpp std_msgs std_srvs)
+
+install(TARGETS training_suction_system LIBRARY DESTINATION lib)
+install(DIRECTORY config assets DESTINATION share/${PROJECT_NAME})
+ament_python_install_package(${PROJECT_NAME})
+ament_package()

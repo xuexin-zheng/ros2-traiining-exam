@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<robot name="training_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="sensors" default="false"/>
+  <xacro:include filename="platform.xacro"/>
+  <xacro:training_platform with_sensors="$(arg sensors)"/>
+</robot>
